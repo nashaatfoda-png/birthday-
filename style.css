@@ -1,0 +1,1192 @@
+/* ==========================================
+   Happy Birthday Noory
+   Premium Edition
+   Author: ChatGPT
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Cairo",sans-serif;
+}
+
+:root{
+
+    --red:#ff1744;
+    --darkRed:#b00020;
+    --black:#050505;
+    --gray:#1d1d1d;
+    --white:#ffffff;
+    --glass:rgba(255,255,255,.08);
+    --shadow:0 15px 40px rgba(0,0,0,.5);
+
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    background:#000;
+    color:#fff;
+    overflow-x:hidden;
+    min-height:100vh;
+
+}
+
+/* ==========================
+   Animated Background
+========================== */
+
+#background-animation{
+
+    position:fixed;
+    inset:0;
+
+    background:
+    radial-gradient(circle at 20% 20%,rgba(255,0,80,.15),transparent 40%),
+    radial-gradient(circle at 80% 40%,rgba(255,0,0,.12),transparent 35%),
+    radial-gradient(circle at 40% 80%,rgba(255,50,50,.12),transparent 40%),
+    #000;
+
+    animation:bgMove 15s linear infinite alternate;
+
+    z-index:-5;
+
+}
+
+@keyframes bgMove{
+
+0%{
+
+transform:scale(1);
+
+}
+
+100%{
+
+transform:scale(1.15);
+
+}
+
+}
+
+/* ==========================
+   Stars
+========================== */
+
+#stars{
+
+position:fixed;
+
+inset:0;
+
+background-image:
+
+radial-gradient(white 1px,transparent 1px);
+
+background-size:40px 40px;
+
+opacity:.25;
+
+animation:stars 80s linear infinite;
+
+z-index:-4;
+
+}
+
+@keyframes stars{
+
+from{
+
+background-position:0 0;
+
+}
+
+to{
+
+background-position:0 1500px;
+
+}
+
+}
+
+/* ==========================
+Fireworks Canvas
+========================== */
+
+#fireworks{
+
+position:fixed;
+
+inset:0;
+
+width:100%;
+
+height:100%;
+
+pointer-events:none;
+
+z-index:20;
+
+}
+
+/* ==========================
+Hearts Layer
+========================== */
+
+#hearts{
+
+position:fixed;
+
+inset:0;
+
+overflow:hidden;
+
+pointer-events:none;
+
+z-index:5;
+
+}
+
+/* ==========================
+Floating Heart
+========================== */
+
+.heart{
+
+position:absolute;
+
+bottom:-80px;
+
+width:22px;
+
+height:22px;
+
+background:var(--red);
+
+transform:rotate(45deg);
+
+animation:floatHeart linear forwards;
+
+opacity:.8;
+
+}
+
+.heart::before,
+.heart::after{
+
+content:"";
+
+position:absolute;
+
+width:22px;
+
+height:22px;
+
+background:var(--red);
+
+border-radius:50%;
+
+}
+
+.heart::before{
+
+top:-11px;
+left:0;
+
+}
+
+.heart::after{
+
+left:-11px;
+top:0;
+
+}
+
+@keyframes floatHeart{
+
+0%{
+
+transform:
+translateY(0)
+rotate(45deg)
+scale(.4);
+
+opacity:0;
+
+}
+
+20%{
+
+opacity:1;
+
+}
+
+100%{
+
+transform:
+translateY(-120vh)
+rotate(45deg)
+scale(1.4);
+
+opacity:0;
+
+}
+
+}
+
+/* ==========================
+Sections
+========================== */
+
+section{
+
+min-height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:60px 20px;
+
+position:relative;
+
+}
+
+.hidden{
+
+display:none;
+
+}
+
+/* ==========================
+Intro
+========================== */
+
+#intro{
+
+background:linear-gradient(to bottom,#000,#120000);
+
+text-align:center;
+
+}
+
+.intro-content{
+
+max-width:800px;
+
+padding:60px;
+
+border-radius:25px;
+
+background:var(--glass);
+
+backdrop-filter:blur(18px);
+
+box-shadow:var(--shadow);
+
+border:1px solid rgba(255,255,255,.08);
+
+animation:fadeUp 1.5s;
+
+}
+
+.intro-content h1{
+
+font-size:4rem;
+
+color:#fff;
+
+margin-bottom:10px;
+
+letter-spacing:2px;
+
+}
+
+.intro-content h2{
+
+font-size:5rem;
+
+color:var(--red);
+
+margin-bottom:25px;
+
+text-shadow:
+
+0 0 20px red,
+
+0 0 40px red;
+
+}
+
+.intro-content p{
+
+font-size:1.3rem;
+
+line-height:2;
+
+color:#ddd;
+
+margin-bottom:40px;
+
+}
+
+/* ==========================
+Buttons
+========================== */
+
+button{
+
+padding:16px 42px;
+
+font-size:18px;
+
+border:none;
+
+border-radius:40px;
+
+cursor:pointer;
+
+background:linear-gradient(45deg,#ff1744,#b00020);
+
+color:white;
+
+font-weight:bold;
+
+transition:.4s;
+
+box-shadow:
+
+0 0 20px rgba(255,0,70,.4);
+
+}
+
+button:hover{
+
+transform:
+
+translateY(-5px)
+scale(1.05);
+
+box-shadow:
+
+0 0 40px rgba(255,0,70,.8);
+
+}
+
+/* ==========================
+Password Screen
+========================== */
+
+#password-screen{
+
+background:#050505;
+
+}
+
+.password-box{
+
+width:420px;
+
+max-width:95%;
+
+padding:50px;
+
+border-radius:25px;
+
+background:rgba(255,255,255,.08);
+
+backdrop-filter:blur(15px);
+
+text-align:center;
+
+box-shadow:var(--shadow);
+
+}
+
+.password-box h2{
+
+font-size:2rem;
+
+margin-bottom:30px;
+
+color:var(--red);
+
+}
+
+.password-box input{
+
+width:100%;
+
+padding:18px;
+
+border:none;
+
+border-radius:15px;
+
+margin-bottom:25px;
+
+font-size:18px;
+
+outline:none;
+
+background:#1d1d1d;
+
+color:white;
+
+}
+
+#passwordError{
+
+margin-top:15px;
+
+color:#ff6b6b;
+
+font-weight:bold;
+
+min-height:25px;
+
+}/* ==========================
+   MAIN CONTENT
+========================== */
+
+#mainContent{
+
+    display:flex;
+    flex-direction:column;
+    width:100%;
+
+}
+
+/* ==========================
+   Section Titles
+========================== */
+
+section h2{
+
+    font-size:3rem;
+    color:var(--red);
+    margin-bottom:40px;
+    text-align:center;
+    text-shadow:0 0 15px rgba(255,23,68,.5);
+
+}
+
+/* ==========================
+   Countdown
+========================== */
+
+#countdownSection{
+
+    background:linear-gradient(to bottom,#080808,#140000);
+
+}
+
+#countdown{
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:30px;
+
+}
+
+#countdown div{
+
+    width:170px;
+    height:170px;
+
+    border-radius:25px;
+
+    background:rgba(255,255,255,.07);
+
+    backdrop-filter:blur(12px);
+
+    display:flex;
+
+    flex-direction:column;
+
+    justify-content:center;
+
+    align-items:center;
+
+    transition:.4s;
+
+    box-shadow:0 15px 35px rgba(0,0,0,.35);
+
+}
+
+#countdown div:hover{
+
+    transform:translateY(-10px);
+
+    background:rgba(255,23,68,.15);
+
+}
+
+#countdown span{
+
+    font-size:4rem;
+
+    color:var(--red);
+
+    font-weight:bold;
+
+}
+
+#countdown p{
+
+    margin-top:10px;
+
+    color:#ddd;
+
+    font-size:1.1rem;
+
+    letter-spacing:2px;
+
+}
+
+/* ==========================
+   LOVE LETTER
+========================== */
+
+#loveLetter{
+
+    background:#050505;
+
+}
+
+.letter{
+
+    width:850px;
+
+    max-width:95%;
+
+    padding:60px;
+
+    border-radius:30px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(18px);
+
+    line-height:2.2;
+
+    font-size:22px;
+
+    color:#eeeeee;
+
+    box-shadow:0 20px 50px rgba(0,0,0,.45);
+
+    border:1px solid rgba(255,255,255,.06);
+
+}
+
+.letter p{
+
+    margin-bottom:25px;
+
+}
+
+.letter::first-letter{
+
+    font-size:50px;
+
+    color:var(--red);
+
+    font-weight:bold;
+
+}
+
+/* ==========================
+   PHOTO GALLERY
+========================== */
+
+#gallery{
+
+    background:linear-gradient(to bottom,#120000,#000);
+
+}
+
+.gallery-grid{
+
+    width:1200px;
+
+    max-width:95%;
+
+    display:grid;
+
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+
+    gap:25px;
+
+}
+
+.gallery-grid img{
+
+    width:100%;
+
+    height:320px;
+
+    object-fit:cover;
+
+    border-radius:20px;
+
+    cursor:pointer;
+
+    transition:.5s;
+
+    border:2px solid transparent;
+
+    box-shadow:0 12px 30px rgba(0,0,0,.4);
+
+}
+
+.gallery-grid img:hover{
+
+    transform:
+
+    scale(1.06)
+    rotate(2deg);
+
+    border-color:var(--red);
+
+    box-shadow:
+
+    0 0 25px rgba(255,23,68,.8);
+
+}
+
+/* ==========================
+   MUSIC PLAYER
+========================== */
+
+#music{
+
+    background:#050505;
+
+    flex-direction:column;
+
+}
+
+audio{
+
+    width:600px;
+
+    max-width:90%;
+
+    margin-top:20px;
+
+    border-radius:15px;
+
+}
+
+/* ==========================
+   Surprise Button
+========================== */
+
+#surprise{
+
+    background:linear-gradient(to bottom,#000,#180000);
+
+    flex-direction:column;
+
+}
+
+#surpriseBtn{
+
+    margin-top:20px;
+
+    font-size:22px;
+
+    padding:18px 55px;
+
+}
+
+/* ==========================
+   FINAL SCREEN
+========================== */
+
+#finalScreen{
+
+    background:
+
+    radial-gradient(circle,#240000,#000);
+
+    text-align:center;
+
+}
+
+.final-box{
+
+    width:900px;
+
+    max-width:95%;
+
+    padding:70px;
+
+    border-radius:35px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(20px);
+
+    box-shadow:0 25px 60px rgba(0,0,0,.5);
+
+}
+
+.final-box h1{
+
+    font-size:5rem;
+
+    color:var(--red);
+
+    margin-bottom:25px;
+
+    text-shadow:
+
+    0 0 20px red,
+
+    0 0 50px red;
+
+}
+
+.final-box h2{
+
+    color:#fff;
+
+    margin-bottom:35px;
+
+    font-size:2.5rem;
+
+}
+
+.final-box p{
+
+    font-size:24px;
+
+    color:#eeeeee;
+
+    line-height:2;
+
+}
+
+/* ==========================
+   Fade Animation
+========================== */
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:
+
+        translateY(60px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:
+
+        translateY(0);
+
+    }
+
+}
+
+.fadeUp{
+
+    animation:fadeUp 1.2s ease;
+
+}/* ==========================================
+   Premium Effects & Responsive
+========================================== */
+
+/* Scroll Reveal */
+
+.reveal{
+
+    opacity:0;
+    transform:translateY(70px);
+    transition:1s;
+
+}
+
+.reveal.active{
+
+    opacity:1;
+    transform:translateY(0);
+
+}
+
+/* Glass Glow */
+
+.glow{
+
+    box-shadow:
+    0 0 20px rgba(255,23,68,.35),
+    0 0 45px rgba(255,23,68,.25),
+    inset 0 0 20px rgba(255,255,255,.05);
+
+}
+
+/* Floating Animation */
+
+@keyframes floating{
+
+    0%{
+
+        transform:translateY(0);
+
+    }
+
+    50%{
+
+        transform:translateY(-12px);
+
+    }
+
+    100%{
+
+        transform:translateY(0);
+
+    }
+
+}
+
+.float{
+
+    animation:floating 4s ease-in-out infinite;
+
+}
+
+/* Pulse */
+
+@keyframes pulse{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    50%{
+
+        transform:scale(1.05);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+.pulse{
+
+    animation:pulse 2s infinite;
+
+}
+
+/* Heart Beat */
+
+@keyframes heartbeat{
+
+    0%{
+
+        transform:scale(1);
+
+    }
+
+    20%{
+
+        transform:scale(1.12);
+
+    }
+
+    40%{
+
+        transform:scale(1);
+
+    }
+
+    60%{
+
+        transform:scale(1.12);
+
+    }
+
+    100%{
+
+        transform:scale(1);
+
+    }
+
+}
+
+.beat{
+
+    animation:heartbeat 1.5s infinite;
+
+}
+
+/* Scrollbar */
+
+::-webkit-scrollbar{
+
+    width:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#000;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#ff1744;
+    border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+
+    background:#ff4569;
+
+}
+
+/* Selection */
+
+::selection{
+
+    background:#ff1744;
+    color:#fff;
+
+}
+
+/* Inputs */
+
+input:focus{
+
+    border:2px solid #ff1744;
+
+    box-shadow:
+
+    0 0 20px rgba(255,23,68,.4);
+
+}
+
+/* Buttons */
+
+button:active{
+
+    transform:scale(.95);
+
+}
+
+/* Images */
+
+img{
+
+    user-select:none;
+
+    -webkit-user-drag:none;
+
+}
+
+/* Links */
+
+a{
+
+    color:#fff;
+
+    text-decoration:none;
+
+}
+
+/* Footer */
+
+footer{
+
+    padding:30px;
+
+    text-align:center;
+
+    color:#bbb;
+
+    background:#050505;
+
+}
+
+/* ==========================
+   Responsive
+========================== */
+
+@media(max-width:1200px){
+
+.gallery-grid{
+
+grid-template-columns:repeat(2,1fr);
+
+}
+
+}
+
+@media(max-width:900px){
+
+.intro-content h1{
+
+font-size:3rem;
+
+}
+
+.intro-content h2{
+
+font-size:3.8rem;
+
+}
+
+.final-box h1{
+
+font-size:3.5rem;
+
+}
+
+.final-box h2{
+
+font-size:2rem;
+
+}
+
+.letter{
+
+padding:35px;
+
+font-size:20px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+#countdown{
+
+flex-direction:column;
+
+}
+
+#countdown div{
+
+width:150px;
+
+height:150px;
+
+}
+
+.gallery-grid{
+
+grid-template-columns:1fr;
+
+}
+
+.intro-content{
+
+padding:40px 20px;
+
+}
+
+.intro-content h1{
+
+font-size:2.4rem;
+
+}
+
+.intro-content h2{
+
+font-size:3rem;
+
+}
+
+section h2{
+
+font-size:2.2rem;
+
+}
+
+.final-box{
+
+padding:40px 20px;
+
+}
+
+.final-box h1{
+
+font-size:2.8rem;
+
+}
+
+.final-box p{
+
+font-size:18px;
+
+}
+
+.password-box{
+
+padding:35px 20px;
+
+}
+
+}
+
+@media(max-width:480px){
+
+button{
+
+width:100%;
+
+}
+
+.intro-content p{
+
+font-size:16px;
+
+}
+
+#countdown span{
+
+font-size:3rem;
+
+}
+
+.letter{
+
+font-size:18px;
+
+line-height:1.8;
+
+}
+
+}
+
+/* ==========================================
+   END OF STYLE.CSS
+========================================== */
